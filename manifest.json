@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Ecom Tracker Blocker (Research)",
+  "version": "0.1.0",
+  "description": "Blocks some common trackers and shows how many were blocked on the current tab.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "blocklist",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ecom Tracker Blocker"
+  }
+}
